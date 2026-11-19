@@ -7,9 +7,9 @@
 
 <p align="center">
   <a href="https://github.com/Nodibell/Saura-App/releases"><img src="https://img.shields.io/github/v/release/Nodibell/Saura-App?include_prereleases&style=for-the-badge&color=blue&logo=apple&logoColor=white" alt="Latest Release" /></a>
-  <img src="https://img.shields.io/badge/Platform-macOS%2014.0%2B%20(Sonoma%20%7C%20Sequoia)-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS 14+" />
+  <img src="https://img.shields.io/badge/Platform-macOS%2027.0%2B-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS 27.0+" />
   <img src="https://img.shields.io/badge/Architecture-Apple%20Silicon%20(arm64)-FF3B30?style=for-the-badge&logo=apple" alt="Apple Silicon" />
-  <img src="https://img.shields.io/badge/Language-Swift%206%20%2B%20SwiftSci%203.10.2-FA7343?style=for-the-badge&logo=swift&logoColor=white" alt="Swift 6" />
+  <img src="https://img.shields.io/badge/Language-Swift%206.4%20%2B%20SwiftSci%203.13.2-FA7343?style=for-the-badge&logo=swift&logoColor=white" alt="Swift 6.4" />
   <a href="WALKTHROUGH.md"><img src="https://img.shields.io/badge/Walkthrough-User%20Guide-success?style=for-the-badge&logo=bookstack&logoColor=white" alt="Walkthrough Guide" /></a>
   <a href="https://github.com/Nodibell/Saura"><img src="https://img.shields.io/badge/Source%20Code-Nodibell%2FSaura-24292e?style=for-the-badge&logo=github" alt="Source Code" /></a>
 </p>
@@ -20,7 +20,7 @@
 
 **Saura** is an in-process, hardware-accelerated Data Science, AutoML, and AI Analytics desktop workbench built from the ground up for macOS and Apple Silicon. 
 
-Unlike traditional data science workflows reliant on heavy Python runtimes, Conda environments, and external server daemons, Saura operates as a **100% native macOS binary**. Powered by **Swift 6** and **SwiftSci**, it leverages Apple Silicon's unified memory architecture, Accelerate vDSP vector instructions, and MLX GPU acceleration for sub-millisecond computations with a near-zero memory footprint.
+Unlike traditional data science workflows reliant on heavy Python runtimes, Conda environments, and external server daemons, Saura operates as a **100% native macOS binary**. Powered by **Swift 6.4** and **SwiftSci 3.13.2**, it leverages Apple Silicon's unified memory architecture, Accelerate vDSP vector instructions, and MLX GPU acceleration for sub-millisecond computations with a near-zero memory footprint.
 
 ---
 
@@ -44,14 +44,14 @@ Source code is maintained in the dedicated code repository: [Nodibell/Saura](htt
 
 ### 📊 1. Universal Zero-Copy Ingestion
 - **Tabular & Columnar**: Streaming CSV/TSV, JSON, and Apache Parquet (Snappy decompression & dictionary unpacking).
-- **Relational Databases**: Direct native SQLite database ingestion with automatic table and schema discovery.
+- **Relational Databases**: Direct native SQLite, PostgreSQL, and MySQL database ingestion with automatic table and schema discovery.
 - **Tensors & Images**: Native zero-dependency NPY/NPZ multi-array archives parser with image dimension inference.
-- **Hub Streams**: Ingest datasets on-the-fly directly from Hugging Face Hub and Kaggle datasets.
+- **Hub Streams & Cache Governance**: Ingest datasets on-the-fly directly from Hugging Face Hub and Kaggle datasets with isolated dataset cache management (`Settings → Cache Cleaner`) and preserved remote dataset source URLs in History and Summary.
 
-### 📈 2. Time Series Forecasting & Anomaly Sentry
-- **Algorithms**: Accelerated Holt-Winters Exponential Smoothing, ARIMA, SARIMA, and Kalman Filtering.
-- **Dynamic Ribbons**: 95% distribution-free forecast prediction bands.
-- **S-ESD Anomaly Alerts**: Seasonal Extreme Studentized Deviate detection with Median Absolute Deviation (MAD) scaling, flagging temporal outliers directly on interactive timeline charts.
+### 📈 2. Time Series Forecasting & Explorer
+- **Algorithms**: Accelerated `AutoARIMA`, `SARIMA`, `Holt-Winters` Exponential Smoothing, GARCH volatility, and Kalman Filtering.
+- **Interactive Time Series Explorer**: Three dedicated viewing modes — **Actual vs Forecast**, **Compare Models**, and **Diagnostics / Residuals** — featuring discrete UTC observation snapping, evaluation-region filtering (`train`, `holdout`, `future`), and calendar-aware horizon forecasting.
+- **S-ESD Anomaly Alerts & Bands**: 95% forecast prediction intervals paired with Seasonal Extreme Studentized Deviate (MAD-scaled) outlier detection directly on interactive timeline charts.
 
 ### 🤖 3. Native Machine Learning & AutoML
 - **Models**: Gradient Boosted Decision Trees (GBDT), Random Forest, Logistic & Linear Regression, Multi-Layer Perceptron (MLP).
@@ -70,8 +70,9 @@ Source code is maintained in the dedicated code repository: [Nodibell/Saura](htt
 - **NLP Text Profiler**: 20 document-level lexical metrics (Shannon entropy, Type-Token Ratio TTR, Hapax Legomena, stopword pruning).
 
 ### 🧠 6. Local Autonomous AI Analyst
-- Built-in ReAct agentic reasoning loop (`SwiftNativeAnalyst`).
-- Direct integration with local Apple Silicon LLM runtimes (LM Studio, Ollama, MLX) for instant natural language querying, automated hypotheses generation, and interactive data insights.
+- **Native Apple Silicon MLX Engine**: In-process local 4-bit LLM execution via `SwiftLLM` & `SwiftAgent`, supporting **Llama 3.2 1B**, **Gemma 3 (270M / 1B)**, **Gemma 4 E2B**, and **Mistral 7B v0.3** directly on Unified Memory.
+- **Grounded ReAct & Direct Routing**: Combines grounded `DatasetProfile` / `DataFrameQuery` ReAct tool calling with fast direct streaming routes for EDA summaries and chart insights (`SwiftNativeAnalyst`).
+- **External Local Runtimes**: Seamless support for local **Ollama** and **LM Studio** servers for natural language querying and interactive diagnostics.
 
 ---
 
@@ -109,7 +110,7 @@ Source code is maintained in the dedicated code repository: [Nodibell/Saura](htt
 
 ## 💻 System Requirements
 
-- **Operating System**: macOS 14.0 (Sonoma) or macOS 15.0+ (Sequoia)
+- **Operating System**: macOS 27.0+
 - **Architecture**: Apple Silicon (M1 / M2 / M3 / M4 family, Pro, Max, Ultra)
 - **Memory**: 8 GB unified memory minimum (16 GB+ recommended for heavy 100k+ row datasets or local LLM execution)
 
@@ -121,7 +122,7 @@ Saura was designed and engineered as part of research within the **Department of
 
 - **Specialty**: 126 «Information Systems and Technologies»
 - **Author**: Oleksii Chumak
-- **Core Engine**: [SwiftSci](https://github.com/Nodibell/SwiftSci) (v3.10.0)
+- **Core Engine**: [SwiftSci](https://github.com/Nodibell/SwiftSci) (v3.13.2)
 
 ---
 

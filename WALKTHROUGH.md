@@ -11,22 +11,24 @@ This guide takes you through the entire end-to-end analytical workflow: from zer
 2. [Step 1: Data Ingestion & Pre-flight Schema Inspection](#-step-1-data-ingestion--pre-flight-schema-inspection)
 3. [Step 2: Running Native AutoML & The Summary Dashboard](#-step-2-running-native-automl--the-summary-dashboard)
 4. [Step 3: Model Inspector & Diagnostics](#-step-3-model-inspector--diagnostics)
-5. [Step 4: Model Quality & Explainability (XAI)](#-step-4-model-quality--explainability-xai)
+5. [Step 4: Model Quality, Time Series Explorer & Explainability (XAI)](#-step-4-model-quality-time-series-explorer--explainability-xai)
 6. [Step 5: Pearson Feature Correlations](#-step-5-pearson-feature-correlations)
 7. [Step 6: High-Performance Data Table Inspector](#-step-6-high-performance-data-table-inspector)
-8. [Step 7: Local AI Analyst (Ollama / LM Studio)](#-step-7-local-ai-analyst-ollama--lm-studio)
-9. [Step 8: Model Export (Core ML & ONNX)](#-step-8-model-export-core-ml--onnx)
+8. [Step 7: Interactive Data Cleaning & Time-Travel Lineage](#-step-7-interactive-data-cleaning--time-travel-lineage)
+9. [Step 8: What-If Predictions & Scenario Simulation](#-step-8-what-if-predictions--scenario-simulation)
+10. [Step 9: Local AI Analyst & Autonomous Copilot (Native MLX / Ollama / LM Studio)](#-step-9-local-ai-analyst--autonomous-copilot-native-mlx--ollama--lm-studio)
+11. [Step 10: Model Export (Core ML & ONNX)](#-step-10-model-export-core-ml--onnx)
 
 ---
 
 ## 💻 Prerequisites & Installation
 
-- **macOS**: 14.0 (Sonoma) or 15.0+ (Sequoia).
+- **macOS**: 27.0+.
 - **Chipset**: Apple Silicon (M1, M2, M3, M4 — Base, Pro, Max, Ultra).
 - **RAM**: 8 GB minimum (16 GB+ recommended for local LLM inference).
 
 ### Quick Install
-1. Download **[Saura-1.0.1-arm64.dmg](https://github.com/Nodibell/Saura-App/releases/download/v1.0.1/Saura-1.0.1-arm64.dmg)** from [GitHub Releases](https://github.com/Nodibell/Saura-App/releases).
+1. Download **[Saura-1.0.0-arm64.dmg](https://github.com/Nodibell/Saura-App/releases/download/v1.0.0/Saura-1.0.0-arm64.dmg)** from [GitHub Releases](https://github.com/Nodibell/Saura-App/releases).
 2. Double-click the DMG and drag **Saura.app** into `/Applications`.
 3. Launch Saura from Spotlight or Finder.
 
@@ -60,40 +62,42 @@ Once analysis is triggered, the **SwiftSci Engine** compiles and executes native
 </p>
 
 ### What you see on the Summary Dashboard:
-1. **Executive Summary**: A generated breakdown detailing dataset dimensionality, unsupervised clustering outputs, best performing model, and explainability status.
+1. **Executive Summary**: A generated breakdown detailing dataset dimensionality, unsupervised clustering outputs, best performing model, explainability status, and clickable **Dataset source** URLs preserved in History when loaded remotely.
 2. **Key Metric Tiles**:
    - **Rows & Columns**: Quick cardinality breakdown (e.g. *150 Rows*, *5 Columns: 4 numeric, 1 categorical*).
    - **Missing Cells**: Immediate data cleanliness status (*Clean dataset ✓*).
-   - **Best Model Score**: Gauge chart displaying overall performance (e.g. *100.0% Accuracy* or *R² = 0.892*).
+   - **Best Model Score**: Gauge chart displaying overall performance (e.g. *100.0% Accuracy*, *$R^2 = 0.892$*, or *Forecast Accuracy `1 - sMAPE`*).
 3. **Model Leaderboard**:
-   - Real-time comparison across algorithms: **Random Forest (SwiftML)**, **Gradient Boosted Decision Trees (GBDT)**, **Logistic / Ridge Regression**, and **MLP Neural Networks**.
-   - Interactive metric sorting: switch between **Accuracy**, **F1 Score**, **Precision**, and **Recall**.
+   - Real-time comparison across algorithms: **Random Forest (SwiftML)**, **Gradient Boosted Decision Trees (GBDT)**, **Logistic / Ridge Regression**, **MLP Neural Networks**, as well as **SARIMA**, **AutoARIMA**, and **Holt-Winters** for time series.
+   - Adaptive metric sorting: switch dynamically across task-appropriate metrics (e.g., **Accuracy**, **F1 Score**, **Precision**, **Recall**, or **RMSE**, **MAE**, **sMAPE**).
 
 ---
 
 ## 🔍 Step 3: Model Inspector & Diagnostics
 
 Clicking on any candidate model in the Leaderboard opens the interactive **Model Inspector** drawer on the right side:
-- **Optimal Hyperparameters**: View tuned depth, estimators, and learning rates (e.g. `max_depth = 6`, `n_estimators = 25`).
+- **Optimal Hyperparameters**: View tuned depth, estimators, learning rates, or ARIMA/SARIMA orders (e.g. `max_depth = 6`, `n_estimators = 25`).
 - **Comprehensive Validation Breakdown**: Full validation scores across folds.
 - **Baseline Comparison**: One-click *Reset to Baseline Winner* to benchmark complex ensembles against simple linear heuristics.
 
 ---
 
-## 📈 Step 4: Model Quality & Explainability (XAI)
+## 📈 Step 4: Model Quality, Time Series Explorer & Explainability (XAI)
 
-Navigate to the **Charts** tab to audit model decisions and understand non-linear feature interactions.
+Navigate to the **Charts** tab to audit model decisions, inspect time series forecasts, and understand non-linear feature interactions.
 
 <p align="center">
   <img src="media/screenshots/03_charts_distribution.png" width="95%" alt="Charts & Explainability" style="border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.25);" />
 </p>
 
-### Built-in Interpretability Tools:
+### Built-in Interpretability & Forecasting Tools:
+- **Time Series Explorer (SwiftForecast)**:
+  - **Three Viewing Modes**: Switch between **Actual vs Forecast**, **Compare Models**, and **Diagnostics / Residuals**.
+  - **Discrete UTC Inspection & Filtering**: Snaps chart crosshairs strictly to exact discrete observation timestamps in UTC, supports prev/next stepping, series visibility toggles, and evaluation-region filtering (`train`, `holdout`, `future`) with calendar-aware horizon dates.
 - **Partial Dependence Plots (PDP) & ICE**:
   - Displays both average effect (PDP) and individual conditional curves (ICE) to highlight feature non-linearities and threshold inflection points.
 - **Feature Importance (SwiftExplain)**:
-  - Bar charts and Beeswarm plots displaying relative feature weights and TreeSHAP attribution values.
-  - Interactive sorting by feature contribution magnitude.
+  - Bar charts and Beeswarm plots displaying permutation feature importance (`PermutationImportance`), Gini/MDI splits, binary class-probability TreeSHAP attributions (with `PermutationImportance` + `MDI` automatically prioritized for multiclass classification), and interactive sorting by contribution magnitude.
 - **t-SNE 2D Manifold Projection & Smart Drill-Down (SwiftCluster)**:
   <p align="center">
     <img src="media/screenshots/03b_tsne_manifold_projection.png" width="95%" alt="t-SNE 2D Manifold Projection" style="border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.25);" />
@@ -165,7 +169,7 @@ Switch to the **Predict** tab to test hypothetical scenarios and evaluate model 
 
 ---
 
-## 🤖 Step 9: Local AI Analyst & Autonomous Copilot (Ollama / LM Studio)
+## 🤖 Step 9: Local AI Analyst & Autonomous Copilot (Native MLX / Ollama / LM Studio)
 
 On the right side of the window, the **AI Analyst** panel operates an autonomous **ReAct multi-agent reasoning loop**:
 
@@ -173,9 +177,9 @@ On the right side of the window, the **AI Analyst** panel operates an autonomous
   <img src="media/screenshots/08_ai_analyst_copilot.png" width="95%" alt="Autonomous ReAct AI Analyst Copilot" style="border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.25);" />
 </p>
 
-1. **Specialized Multi-Agent Roles**: Direct collaboration between `DataProfiler`, `StatisticalAnalyst`, `AnomalyDetector`, and `SynthesisLead`.
-2. **Model Selection**: Switch seamlessly between local runtimes (**Ollama**, **LM Studio**, or **MLX Local**).
-3. **Zero Cloud Egress**: Sensitive enterprise datasets never leave your Mac — prompts and vector contexts are generated and processed 100% locally on Apple Silicon Neural Engine/GPU.
+1. **Built-in Native MLX Engine (`SwiftLLM` & `SwiftAgent`)**: Run local 4-bit **Llama 3.2 1B**, **Gemma 3 (270M / 1B)**, **Gemma 4 E2B**, and **Mistral 7B v0.3** in-process on Apple Silicon Unified Memory with a 2048-token budget and grounded `DatasetProfile` / `DataFrameQuery` ReAct tool calling.
+2. **Smart Routing & Model Selection**: Automatically selects between direct context-grounded streaming (EDA summaries, chart insights) and ReAct tool loops, while also supporting external **Ollama** and **LM Studio** runtimes.
+3. **Zero Cloud Egress & Cache Control**: Sensitive datasets never leave your Mac — prompts and vector contexts are processed 100% locally, and temporary dataset downloads stay isolated in `Saura-DatasetCache` manageable via `Settings → Cache Cleaner`.
 4. **One-Click Quick Actions**:
    - `📋 Summarize findings`: Generates an executive narrative of key statistical anomalies.
    - `🎯 Model performance`: Synthesizes model trade-offs and recommends deployment candidates.
@@ -198,11 +202,11 @@ Once satisfied with a winning model from the AutoML pipeline:
 
 | Feature Area | Implementation in Saura | Technology Used |
 | :--- | :--- | :--- |
-| **Ingestion** | Zero-copy CSV, TSV, JSON, Parquet, SQLite, NPY/NPZ | `vDSP`, Swift 6 Streaming Readers |
-| **Engine** | In-process native execution | `SwiftSci` (Native Swift Framework) |
+| **Ingestion** | Zero-copy CSV, TSV, JSON, Parquet, SQLite, PostgreSQL, MySQL, NPY/NPZ | `vDSP`, Swift 6.4 Streaming Readers |
+| **Engine** | In-process native execution | `SwiftSci 3.13.2` (Native Swift 6.4 Framework) |
 | **AutoML** | Hyperparameter grid search & K-Fold CV | SwiftML, Decision Forests, GBDT |
-| **Explainability** | TreeSHAP, KernelSHAP, PDP / ICE | SwiftExplain Native Attribution |
+| **Explainability** | Binary TreeSHAP, Permutation Importance, MDI, KernelSHAP, PDP / ICE | SwiftExplain Native Attribution |
 | **Manifold Projection** | t-SNE 2D with Perplexity tuning & Row Drill-Down | SwiftCluster, Barnes-Hut / Exact t-SNE |
-| **Forecasting** | Holt-Winters, ARIMA, S-ESD Anomaly Ribbons | SwiftForecast, Apple Accelerate vDSP |
-| **Security & Privacy** | 100% On-Device, No cloud upload | Local LLM via Ollama / LM Studio API |
+| **Forecasting** | AutoARIMA, SARIMA, Holt-Winters, S-ESD, Time Series Explorer | SwiftForecast, Apple Accelerate vDSP |
+| **Security & Privacy** | 100% On-Device, No cloud upload | On-Device Native MLX (`SwiftLLM` / `SwiftAgent`) & Ollama / LM Studio |
 | **Distribution** | Standalone `.dmg` Apple Silicon package | `hdiutil`, notarization-ready arm64 binary |
