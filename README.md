@@ -9,7 +9,7 @@
   <a href="https://github.com/Nodibell/Saura-App/releases"><img src="https://img.shields.io/github/v/release/Nodibell/Saura-App?include_prereleases&style=for-the-badge&color=blue&logo=apple&logoColor=white" alt="Latest Release" /></a>
   <img src="https://img.shields.io/badge/Platform-macOS%2027.0%2B-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS 27.0+" />
   <img src="https://img.shields.io/badge/Architecture-Apple%20Silicon%20(arm64)-FF3B30?style=for-the-badge&logo=apple" alt="Apple Silicon" />
-  <img src="https://img.shields.io/badge/Language-Swift%206.4%20%2B%20SwiftSci%203.13.2-FA7343?style=for-the-badge&logo=swift&logoColor=white" alt="Swift 6.4" />
+  <img src="https://img.shields.io/badge/Language-Swift%206.4%20%2B%20SwiftSci%203.15.0-FA7343?style=for-the-badge&logo=swift&logoColor=white" alt="Swift 6.4" />
   <a href="WALKTHROUGH.md"><img src="https://img.shields.io/badge/Walkthrough-User%20Guide-success?style=for-the-badge&logo=bookstack&logoColor=white" alt="Walkthrough Guide" /></a>
   <a href="https://github.com/Nodibell/Saura"><img src="https://img.shields.io/badge/Source%20Code-Nodibell%2FSaura-24292e?style=for-the-badge&logo=github" alt="Source Code" /></a>
 </p>
@@ -20,14 +20,14 @@
 
 **Saura** is an in-process, hardware-accelerated Data Science, AutoML, and AI Analytics desktop workbench built from the ground up for macOS and Apple Silicon. 
 
-Unlike traditional data science workflows reliant on heavy Python runtimes, Conda environments, and external server daemons, Saura operates as a **100% native macOS binary**. Powered by **Swift 6.4** and **SwiftSci 3.13.2**, it leverages Apple Silicon's unified memory architecture, Accelerate vDSP vector instructions, and MLX GPU acceleration for sub-millisecond computations with a near-zero memory footprint.
+Unlike traditional data science workflows reliant on heavy Python runtimes, Conda environments, and external server daemons, Saura operates as a **100% native macOS binary**. Powered by **Swift 6.4** and **SwiftSci 3.15.0**, it leverages Apple Silicon's unified memory architecture, Accelerate vDSP vector instructions, and MLX GPU acceleration for sub-millisecond computations with a near-zero memory footprint.
 
 ---
 
 ## 📥 Download & Installation
 
 ### Option 1: Direct DMG Download (Recommended)
-1. Download the latest release: **[Saura-1.0.0-arm64.dmg](https://github.com/Nodibell/Saura-App/releases/download/v1.0.0/Saura-1.0.0-arm64.dmg)** (or browse all versions in [GitHub Releases](https://github.com/Nodibell/Saura-App/releases))
+1. Download the latest release: **[Saura-1.3.15-arm64.dmg](https://github.com/Nodibell/Saura-App/releases/download/v1.3.15/Saura-1.3.15-arm64.dmg)** (or browse all versions in [GitHub Releases](https://github.com/Nodibell/Saura-App/releases))
 2. Open the `.dmg` file.
 3. Drag **Saura.app** into your `/Applications` folder.
 4. Launch Saura from Launchpad or Spotlight.
@@ -60,17 +60,22 @@ Source code is maintained in the dedicated code repository: [Nodibell/Saura](htt
 - **One-Click Export**: Export trained ensembles directly to Apple Core ML (`.mlpackage`) or ONNX formats.
 
 ### 🔍 4. Explainable AI (XAI) & Manifold Projections
-- **SHAP**: In-process TreeSHAP and parallelized KernelSHAP with interactive Beeswarm plots.
+- **SHAP**: Exact polynomial path-dependent TreeSHAP for forests of any width and parallelized KernelSHAP with interactive Beeswarm plots.
 - **PDP**: Partial Dependence Plots for multi-feature non-linear interaction discovery.
 - **t-SNE Projections**: 2D non-linear manifold dimensionality reduction (SwiftCluster) with interactive Perplexity tuning, quartile binning, and sample drill-down inspection.
 
-### 🛡️ 5. Rigorous Data Quality & Drift Guardrails
+### 👁 5. Computer Vision & Native YOLOv8 Training (`SwiftVision`)
+- **Native MLX YOLOv8 Training**: Train custom-class YOLOv8 object detectors and image classifiers (sizes `n`, `s`, `m`, `l`, `x`) directly on Apple Silicon with live batch progress, throughput monitoring, and bounded MLX cache governance.
+- **Checkpoints & Partial Recovery**: Automatic `best`, `last`, and periodic `epoch_N.safetensors` run checkpoints with one-click checkpoint switching and best-epoch recovery on cancellation.
+- **Zero-Python Export & Auto-Reload**: Export to Core ML (`.mlmodel`), ONNX (opset 13), and SafeTensors, reload checkpoints automatically with restored architecture/classes/image size, and run single-image or batch inference in **Predict**.
+
+### 🛡️ 6. Rigorous Data Quality & Drift Guardrails
 - **Data Drift**: Real-time 1D Earth Mover's Distance (Wasserstein) and Population Stability Index (PSI) to detect train-test covariate shift.
 - **Target Leakage Sentry**: Automated identification of proxy features ($|r| \ge 0.999$, Rank $|\rho| \ge 0.999$), duplicate target vectors, and sequential ID leakage.
 - **NLP Text Profiler**: 20 document-level lexical metrics (Shannon entropy, Type-Token Ratio TTR, Hapax Legomena, stopword pruning).
 
-### 🧠 6. Local Autonomous AI Analyst
-- **Native Apple Silicon MLX Engine**: In-process local 4-bit LLM execution via `SwiftLLM` & `SwiftAgent`, supporting **Llama 3.2 1B**, **Gemma 3 (270M / 1B)**, **Gemma 4 E2B**, and **Mistral 7B v0.3** directly on Unified Memory.
+### 🧠 7. Local Autonomous AI Analyst
+- **Native Apple Silicon MLX Engine**: In-process local 4-bit LLM execution via `SwiftLLM` & `SwiftAgent`, supporting **Llama 3.2 1B**, **Gemma 3 (270M / 1B)**, **Gemma 4 E2B**, and **Mistral 7B v0.3** with stepped KV-cache allocation, memory-mapped SafeTensors loading, and optional reproducible seeded sampling.
 - **Grounded ReAct & Direct Routing**: Combines grounded `DatasetProfile` / `DataFrameQuery` ReAct tool calling with fast direct streaming routes for EDA summaries and chart insights (`SwiftNativeAnalyst`).
 - **External Local Runtimes**: Seamless support for local **Ollama** and **LM Studio** servers for natural language querying and interactive diagnostics.
 
@@ -122,7 +127,7 @@ Saura was designed and engineered as part of research within the **Department of
 
 - **Specialty**: 126 «Information Systems and Technologies»
 - **Author**: Oleksii Chumak
-- **Core Engine**: [SwiftSci](https://github.com/Nodibell/SwiftSci) (v3.13.2)
+- **Core Engine**: [SwiftSci](https://github.com/Nodibell/SwiftSci) (v3.15.0)
 
 ---
 

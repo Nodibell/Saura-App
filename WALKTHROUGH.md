@@ -28,7 +28,7 @@ This guide takes you through the entire end-to-end analytical workflow: from zer
 - **RAM**: 8 GB minimum (16 GB+ recommended for local LLM inference).
 
 ### Quick Install
-1. Download **[Saura-1.0.0-arm64.dmg](https://github.com/Nodibell/Saura-App/releases/download/v1.0.0/Saura-1.0.0-arm64.dmg)** from [GitHub Releases](https://github.com/Nodibell/Saura-App/releases).
+1. Download **[Saura-1.3.15-arm64.dmg](https://github.com/Nodibell/Saura-App/releases/download/v1.3.15/Saura-1.3.15-arm64.dmg)** from [GitHub Releases](https://github.com/Nodibell/Saura-App/releases).
 2. Double-click the DMG and drag **Saura.app** into `/Applications`.
 3. Launch Saura from Spotlight or Finder.
 
@@ -203,7 +203,7 @@ Once satisfied with a winning model from the AutoML pipeline:
 | Feature Area | Implementation in Saura | Technology Used |
 | :--- | :--- | :--- |
 | **Ingestion** | Zero-copy CSV, TSV, JSON, Parquet, SQLite, PostgreSQL, MySQL, NPY/NPZ | `vDSP`, Swift 6.4 Streaming Readers |
-| **Engine** | In-process native execution | `SwiftSci 3.13.2` (Native Swift 6.4 Framework) |
+| **Engine** | In-process native execution | `SwiftSci 3.15.0` (Native Swift 6.4 Framework) |
 | **AutoML** | Hyperparameter grid search & K-Fold CV | SwiftML, Decision Forests, GBDT |
 | **Explainability** | Binary TreeSHAP, Permutation Importance, MDI, KernelSHAP, PDP / ICE | SwiftExplain Native Attribution |
 | **Manifold Projection** | t-SNE 2D with Perplexity tuning & Row Drill-Down | SwiftCluster, Barnes-Hut / Exact t-SNE |
